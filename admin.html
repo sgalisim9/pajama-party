@@ -30,7 +30,7 @@ if(!window.supabase||!window.PARTY||/^PASTE/.test(PARTY.url)){document.body.inne
 const sb=supabase.createClient(PARTY.url,PARTY.key),pub=p=>sb.storage.from('party').getPublicUrl(p).data.publicUrl;let rows=[],sig='',tm;
 function view(on){$('login').hidden=on;$('app').hidden=!on;clearInterval(tm);if(on){load();tm=setInterval(load,5000)}}
 sb.auth.getSession().then(({data})=>view(!!data.session));
-$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)$('le').textContent='Wrong email or password';else view(true)};
+$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)$('le').textContent='Sign-in failed: '+error.message;else view(true)};
 $('out').onclick=async()=>{await sb.auth.signOut();view(false)};
 async function load(){const {data,error}=await sb.from('media').select('*').order('created_at');if(error){$('cs').textContent='Connection problem…';$('cs').className='chip y';return}
  $('cs').textContent='Online';$('cs').className='chip g';const s=data.map(r=>r.id+r.status).join();if(s!==sig){sig=s;rows=data;render()}}
