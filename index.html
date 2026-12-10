@@ -170,6 +170,6 @@ async function sync(){try{const {data,error}=await sb.from('media').select('id,k
  if(window.qrcode&&/^https?:/.test(location.protocol)){const q=qrcode(0,'M');q.addData(new URL('c.html',location.href).href);q.make();const s=q.createSvgTag({cellSize:4,margin:0,scalable:true});$('qrimg').innerHTML=s;$('qrimg2').innerHTML=s;$('qr').style.display='block'}
  $('adb').onclick=()=>window.open('admin.html','_blank');
  const big=()=>$('qrbig').classList.toggle('on');$('qr').onclick=big;$('qrbig').onclick=big;$('qrb').onclick=big;addEventListener('keydown',e=>{if(e.key=='q')big()});
- if(window.supabase&&window.PARTY&&!/^PASTE/.test(PARTY.url)){sb=supabase.createClient(PARTY.url,PARTY.key);sync();setInterval(sync,8000)}
+ if(window.supabase&&window.PARTY&&!/^PASTE/.test(PARTY.url)){sb=supabase.createClient(new URL(PARTY.url.trim()).origin,PARTY.key.trim());sync();setInterval(sync,8000)}
 }catch(e){console.log(e)}})();
 </script></body></html>

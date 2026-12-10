@@ -33,7 +33,7 @@ async function cam(){if(stream)stream.getTracks().forEach(t=>t.stop());
  $('v').srcObject=stream;$('v').classList.toggle('mir',face=='user')}
 const OB=[];let busy=0,sb;
 function init(){if(!window.supabase||!window.PARTY||/^PASTE/.test(PARTY.url)){$('st').textContent='Setup needed: fill in config.js';return}
- sb=supabase.createClient(PARTY.url,PARTY.key);$('st').textContent='Ready 🎄 Take a photo or video!'}
+ sb=supabase.createClient(new URL(PARTY.url.trim()).origin,PARTY.key.trim());$('st').textContent='Ready 🎄 Take a photo or video!'}
 async function flush(){if(busy||!sb)return;busy=1;while(OB.length){const o=OB[0];try{
  const ext=o.k=='video'?(o.b.type.includes('mp4')?'mp4':'webm'):'jpg',path=(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random().toString(36).slice(2))+'.'+ext;
  const u=await sb.storage.from('party').upload(path,o.b,{contentType:o.b.type});if(u.error)throw u.error;

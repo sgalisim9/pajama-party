@@ -27,7 +27,7 @@ button,.fl{border:0;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:p
 <script>
 const $=i=>document.getElementById(i);
 if(!window.supabase||!window.PARTY||/^PASTE/.test(PARTY.url)){document.body.innerHTML='<p style="padding:30px">Setup needed: fill in config.js first.</p>';throw 0}
-const sb=supabase.createClient(PARTY.url,PARTY.key),pub=p=>sb.storage.from('party').getPublicUrl(p).data.publicUrl;let rows=[],sig='',tm;
+const sb=supabase.createClient(new URL(PARTY.url.trim()).origin,PARTY.key.trim()),pub=p=>sb.storage.from('party').getPublicUrl(p).data.publicUrl;let rows=[],sig='',tm;
 function view(on){$('login').hidden=on;$('app').hidden=!on;clearInterval(tm);if(on){load();tm=setInterval(load,5000)}}
 sb.auth.getSession().then(({data})=>view(!!data.session));
 $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)$('le').textContent='Sign-in failed: '+error.message;else view(true)};
